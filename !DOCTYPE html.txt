@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>_</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f7f0f0;
+        }
+
+        .wrapper {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 20px;
+            border-bottom: 1px solid #000;
+            background: #fff;
+        }
+
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .menu__item {
+            color: #000;
+            text-decoration: none;
+        }
+
+        .menu__item:hover {
+            text-decoration: underline;
+        }
+
+        .main {
+            padding: 20px;
+        }
+
+        .about {
+            max-width: 800px;
+            margin: 0 auto 40px auto;
+            text-align: center;
+        }
+
+        .footer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: auto;
+            padding: 20px;
+            border-top: 1px solid #000;
+            background: #fff;
+        }
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background: rgb(0 0 0 / 50%);
+            z-index: 1000;
+        }
+
+        .modal[hidden] {
+            display: none;
+        }
+
+        .modal__content {
+            position: relative;
+            width: min(100%, 400px);
+            padding: 30px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgb(0 0 0 / 20%);
+        }
+
+        .modal__close {
+            position: absolute;
+            top: 10px;
+            right: 12px;
+            border: 0;
+            background: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* Стили для вкладок (Табов) */
+        .tabs-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: #f4f6f9;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #ccc;
+            margin-bottom: 20px;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 16px;
+            font-weight: bold;
+            color: #555;
+            transition: 0.3s;
+        }
+
+        .tab-btn:hover {
+            color: #007bff;
+        }
+
+        .tab-btn.active {
+            color: #007bff;
+            border-bottom: 3px solid #007bff;
+            margin-bottom: -2px;
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Стили формы ввода */
+        .form-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .form-container input,
+        .form-container select,
+        .form-container button {
+            padding: 8px 12px;
+            font-size: 14px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .form-container button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .form-container button:hover {
+            background-color: #218838;
+        }
+
+        /* Стили таблицы */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th,
+        td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        .delete-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background-color: #c82333;
+        }
+
+        @media (max-width: 600px) {
+            .header {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .form-container {
+                flex-direction: column;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <header class="header">
+            <div>Logo</div>
+
+            <nav class="menu" aria-label="Основная навигация">
+                <a class="menu__item" href="#">Главная</a>
+                <a class="menu__item" href="#"></a>
+                <a class="menu__item menu__item_contacts"
+                   href="#contacts"
+                   aria-haspopup="dialog"
+                   aria-expanded="false">
+                    Контакты
+                </a>
+                <a class="menu__item" href="#"></a>
+            </nav>
+        </header>
+
+        <main class="main">
+            <section class="about">
+                <h1>Добро пожаловать в "Журнал"</h1>
+                <p>
+                    Сайт-ассистент для преподавателей помогает держать под контролем нужную информацию.
+                    
+                </p>
+                <p>
+                    Вы можете составлять и корректировать списки своих предметов, студентов и оценок.
+                </p>
+            </section>
+
+            <!-- Блок с вкладками и таблицей оценок -->
+            <div class="tabs-container">
+                <div class="tabs">
+                    <button class="tab-btn active" data-tab="tab-grades">Оценки</button>
+                    <button class="tab-btn" data-tab="tab-info">Информация</button>
+                </div>
+
+                <div id="tab-grades" class="tab-content active">
+                    <h3>Журнал успеваемости</h3>
+
+                    <!-- Форма добавления данных -->
+                    <div class="form-container">
+                        <input type="text" id="student-name" placeholder="Имя ученика">
+                        <input type="text" id="subject-name" placeholder="Предмет">
+                        <select id="grade-val">
+                            <option value="5">5 (Отлично)</option>
+                            <option value="4">4 (Хорошо)</option>
+                            <option value="3">3 (Удв.)</option>
+                            <option value="2">2 (Неудв.)</option>
+                        </select>
+                        <button type="button" id="add-grade-btn">Добавить</button>
+                    </div>
+
+                    <!-- Таблица оценок -->
+                    <table id="grades-table">
+                        <thead>
+                            <tr>
+                                <th>Имя</th>
+                                <th>Предмет</th>
+                                <th>Оценка</th>
+                                <th>Действие</th>
+                            </tr>
+                        </thead>
+                        <tbody id="grades-body">
+                            <tr>
+                                <td>Иван Иванов</td>
+                                <td>Математика</td>
+                                <td>5</td>
+                                <td><button class="delete-btn">Удалить</button></td>
+                            </tr>
+                            <tr>
+                                <td>Анна Петрова</td>
+                                <td>Русский язык</td>
+                                <td>4</td>
+                                <td><button class="delete-btn">Удалить</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="tab-info" class="tab-content">
+                    <h3>Справка</h3>
+                    <p>Здесь вы можете вести учет оценок учащихся по разным предметам.</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <div>Телефон: +7 (xxx) xxx-хх-хх</div>
+            <div>Email: mail@mail.ru</div>
+        </footer>
+    </div>
+
+    <!-- Модальное окно контактов -->
+    <div class="modal"
+         id="contacts"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="modal-title"
+         hidden>
+        <div class="modal__content">
+            <button class="modal__close" type="button" aria-label="Закрыть окно">
+                &times;
+            </button>
+            <h2 id="modal-title">Контакты</h2>
+            <p>Телефон: +7 (xxx) xxx-хх-хх</p>
+            <p>Email: mail@mail.ru</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // ---- Логика модального окна ----
+            const linkContacts = document.querySelector('.menu__item_contacts');
+            const modal = document.querySelector('.modal');
+            const modalClose = document.querySelector('.modal__close');
+            const modalContent = document.querySelector('.modal__content');
+
+            function openModal() {
+                modal.hidden = false;
+                linkContacts.setAttribute('aria-expanded', 'true');
+                modalClose.focus();
+            }
+
+            function closeModal() {
+                modal.hidden = true;
+                linkContacts.setAttribute('aria-expanded', 'false');
+                linkContacts.focus();
+            }
+
+            linkContacts.addEventListener('click', function (event) {
+                event.preventDefault(); // не даём странице прыгнуть к #contacts
+                openModal();
+            });
+
+            modalClose.addEventListener('click', closeModal);
+
+            // Закрытие по клику на затемнённый фон (но не по самому окну)
+            modal.addEventListener('click', function (event) {
+                if (!modalContent.contains(event.target)) {
+                    closeModal();
+                }
+            });
+
+            // Закрытие по Esc
+            document.addEventListener('keydown', function (event) {
+                if (event.key === 'Escape' && !modal.hidden) {
+                    closeModal();
+                }
+            });
+
+            // ---- Логика вкладок ----
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            tabButtons.forEach(function (button) {
+                button.addEventListener('click', function () {
+                    // Снимаем активность со всех кнопок и вкладок
+                    tabButtons.forEach(function (btn) {
+                        btn.classList.remove('active');
+                    });
+                    tabContents.forEach(function (content) {
+                        content.classList.remove('active');
+                    });
+
+                    // Включаем выбранную кнопку и вкладку
+                    button.classList.add('active');
+                    const target = document.getElementById(button.dataset.tab);
+                    if (target) {
+                        target.classList.add('active');
+                    }
+                });
+            });
+
+            // ---- Логика журнала оценок ----
+            const nameInput = document.getElementById('student-name');
+            const subjectInput = document.getElementById('subject-name');
+            const gradeSelect = document.getElementById('grade-val');
+            const addBtn = document.getElementById('add-grade-btn');
+            const gradesBody = document.getElementById('grades-body');
+
+            addBtn.addEventListener('click', function () {
+                const name = nameInput.value.trim();
+                const subject = subjectInput.value.trim();
+                const grade = gradeSelect.value;
+
+                // Простая валидация: без имени и предмета не добавляем
+                if (!name || !subject) {
+                    alert('Заполните имя ученика и предмет.');
+                    return;
+                }
+
+                const row = document.createElement('tr');
+
+                [name, subject, grade].forEach(function (text) {
+                    const cell = document.createElement('td');
+                    cell.textContent = text; // textContent — защита от XSS
+                    row.appendChild(cell);
+                });
+
+                const actionCell = document.createElement('td');
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'delete-btn';
+                deleteBtn.textContent = 'Удалить';
+                actionCell.appendChild(deleteBtn);
+                row.appendChild(actionCell);
+
+                gradesBody.appendChild(row);
+
+                // Очищаем поля ввода
+                nameInput.value = '';
+                subjectInput.value = '';
+                gradeSelect.value = '5';
+                nameInput.focus();
+            });
+
+            // Удаление строки: одна обработчик на всю таблицу (делегирование),
+            // работает и для добавленных позже строк
+            gradesBody.addEventListener('click', function (event) {
+                if (event.target.classList.contains('delete-btn')) {
+                    event.target.closest('tr').remove();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
